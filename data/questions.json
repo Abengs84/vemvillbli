@@ -1,0 +1,37 @@
+[
+  {
+    "id": "q1",
+    "text": "Vilket år lanserades den första iPhone?",
+    "options": ["2005", "2007", "2009", "2011"],
+    "correct": 1,
+    "points": 100
+  },
+  {
+    "id": "q2",
+    "text": "Vad är Sveriges högsta berg?",
+    "options": ["Kebnekaise", "Galdhøpiggen", "Snøhetta", "Halti"],
+    "correct": 0,
+    "points": 200
+  },
+  {
+    "id": "q3",
+    "text": "Vilket grundämne har kemiska symbolen Au?",
+    "options": ["Silver", "Guld", "Koppar", "Aluminium"],
+    "correct": 1,
+    "points": 300
+  },
+  {
+    "id": "q4",
+    "text": "Hur många spelare har ett fotbollslag på planen samtidigt?",
+    "options": ["9", "10", "11", "12"],
+    "correct": 2,
+    "points": 500
+  },
+  {
+    "id": "q5",
+    "text": "Vilket land har flest invånare i världen?",
+    "options": ["Indien", "USA", "Kina", "Indonesien"],
+    "correct": 0,
+    "points": 1000
+  }
+]

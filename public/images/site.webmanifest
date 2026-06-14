@@ -1,0 +1,15 @@
+{
+  "name": "Vem vill bli miljonär",
+  "short_name": "Miljonär",
+  "icons": [
+    {
+      "src": "/images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#0a1628",
+  "background_color": "#0a1628",
+  "display": "standalone"
+}

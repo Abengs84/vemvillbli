@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin – Vem vill bli miljonär</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/images/site.webmanifest" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div id="login-screen" class="login-screen panel hidden">
+    <h1>Admin</h1>
+    <p>Ange lösenord</p>
+    <input type="password" id="login-password" class="input" placeholder="Lösenord" />
+    <button type="button" class="btn btn-primary" id="login-btn">Logga in</button>
+    <p id="login-error" class="error"></p>
+  </div>
+
+  <div id="app" class="admin-app hidden">
+    <header class="admin-header">
+      <div class="header-left">
+        <h1>Vem vill bli miljonär – Admin</h1>
+        <nav class="admin-nav">
+          <button type="button" class="btn nav-btn nav-btn-active" id="tab-control" data-tab="control">Tävlingskontroll</button>
+          <button type="button" class="btn nav-btn" id="tab-questions" data-tab="questions">Frågor</button>
+        </nav>
+      </div>
+      <div class="header-links">
+        <a href="/spectator" target="_blank" class="btn">Öppna spectator</a>
+        <button type="button" class="btn btn-danger" id="reset-btn">Starta om backend</button>
+      </div>
+    </header>
+
+    <section id="view-control" class="panel control-panel">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Deltagare</span>
+          <strong id="participant-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Fas</span>
+          <strong id="phase-label" class="stat-value">Lobby</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Fråga</span>
+          <strong id="question-progress" class="stat-value">—</strong>
+        </div>
+      </div>
+
+      <div id="live-timer" class="live-timer hidden">
+        <div class="live-timer-header">
+          <span class="stat-label">Tid kvar på frågan</span>
+          <strong id="timer-display" class="timer-display">0:30</strong>
+        </div>
+        <div class="timer-bar-wrap admin-timer-bar">
+          <div id="admin-timer-bar" class="timer-bar"></div>
+        </div>
+      </div>
+
+      <div class="control-section">
+        <h2>Styr tävlingen</h2>
+        <div class="control-buttons">
+          <button type="button" class="btn btn-primary" id="start-competition-btn">1. Starta tävling</button>
+          <button type="button" class="btn btn-primary" id="next-question-btn">2. Nästa fråga</button>
+          <button type="button" class="btn" id="lock-question-btn">Lås fråga nu</button>
+          <button type="button" class="btn btn-primary" id="finish-btn">3. Avsluta och visa poäng</button>
+        </div>
+      </div>
+
+      <div id="live-votes" class="live-votes hidden">
+        <h3>Svar denna fråga</h3>
+        <div id="vote-chart" class="vote-chart"></div>
+        <p id="vote-total" class="vote-total"></p>
+      </div>
+
+      <div id="last-timings" class="last-timings hidden">
+        <h3>Svarstider sista frågan (endast admin)</h3>
+        <table>
+          <thead><tr><th>Namn</th><th>Val</th><th>Tid (ms)</th><th>Rätt</th></tr></thead>
+          <tbody id="timings-body"></tbody>
+        </table>
+      </div>
+
+      <div id="final-leaderboard" class="final-leaderboard hidden">
+        <h3>Slutresultat – Topp 10</h3>
+        <ol id="admin-leaderboard" class="admin-lb"></ol>
+        <p id="tie-break-note" class="tie-break-note hidden"></p>
+      </div>
+
+      <details class="settings-details">
+        <summary>Inställningar</summary>
+        <div class="settings-row">
+          <label>
+            Tid per fråga (sek)
+            <input type="number" id="timer-seconds" class="input" min="5" max="120" value="30" />
+          </label>
+          <label>
+            Standardpoäng nya frågor
+            <input type="number" id="default-points" class="input" min="0" value="100" />
+          </label>
+          <button type="button" class="btn" id="save-settings-btn">Spara inställningar</button>
+        </div>
+      </details>
+    </section>
+
+    <section id="view-questions" class="panel questions-panel hidden">
+      <div class="questions-header">
+        <h2>Frågor (<span id="question-count">0</span>)</h2>
+        <div class="questions-actions">
+          <button type="button" class="btn" id="add-question-btn">+ Lägg till</button>
+          <label class="btn">
+            Importera CSV
+            <input type="file" id="csv-input" accept=".csv,text/csv" hidden />
+          </label>
+          <button type="button" class="btn btn-primary" id="save-questions-btn">Spara frågor</button>
+        </div>
+      </div>
+      <p class="hint">CSV-kolumner: fråga, A, B, C, D, rätt (A-D), poäng</p>
+      <div id="questions-editor"></div>
+    </section>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

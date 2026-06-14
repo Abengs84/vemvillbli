@@ -1,0 +1,264 @@
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.stage {
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  background: radial-gradient(ellipse at 50% 20%, #1a3560 0%, var(--bg-deep) 50%);
+  padding: 48px 64px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ——— Lobby (väntar) ——— */
+
+.lobby-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.lobby-layout.hidden {
+  display: none !important;
+}
+
+.lobby-header {
+  text-align: center;
+  padding-top: 24px;
+}
+
+.show-logo {
+  display: block;
+  margin: 0 auto;
+  height: 410px;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(30, 100, 200, 0.85));
+}
+
+.logo {
+  font-size: 3.5rem;
+  color: var(--gold-light);
+  text-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+  letter-spacing: 0.02em;
+}
+
+.logo-compact {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.lobby-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.lobby-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  padding-bottom: 48px;
+}
+
+.qr-block {
+  text-align: center;
+  background: #fff;
+  padding: 12px;
+  border-radius: var(--radius);
+  border: 3px solid var(--gold);
+}
+
+.qr-block canvas {
+  display: block;
+  width: 160px !important;
+  height: 160px !important;
+}
+
+.qr-label {
+  color: #1a1200;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-top: 6px;
+}
+
+/* ——— Fråga & resultat ——— */
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  min-height: 0;
+  position: relative;
+}
+
+.time-up-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 22, 40, 0.72);
+  z-index: 10;
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: #f08080;
+  text-shadow: 0 0 48px rgba(240, 128, 128, 0.55);
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.big-message {
+  font-size: 3rem;
+  color: var(--gold-light);
+}
+
+.sub {
+  font-size: 1.75rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+}
+
+.question-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.points-badge {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 2rem;
+}
+
+.question-text {
+  font-size: 3.25rem;
+  line-height: 1.25;
+  color: var(--text);
+  margin-bottom: 2rem;
+  max-width: 1600px;
+}
+
+.spectator-timer {
+  width: 100%;
+  height: 28px;
+  margin-bottom: 2.5rem;
+}
+
+.options-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.spectator-option {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem 2rem;
+  border: 3px solid var(--gold-dark);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #1a3a6e 0%, #0d1e38 100%);
+  font-size: 2rem;
+  text-align: left;
+}
+
+.spectator-option .option-label {
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.75rem;
+}
+
+.results-title {
+  font-size: 3.5rem;
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+
+.winner-line {
+  font-size: 2.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.tie-break-note-spec {
+  font-size: 1.35rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 1.5rem;
+}
+
+.leaderboard {
+  list-style: none;
+  width: fit-content;
+  min-width: 420px;
+  max-width: min(900px, 90%);
+  margin: 0 auto;
+  font-size: 2rem;
+}
+
+.leaderboard li {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr 9rem;
+  align-items: center;
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  border-bottom: 2px solid var(--gold-dark);
+}
+
+.leaderboard li.lb-top {
+  background: rgba(212, 175, 55, 0.15);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.leaderboard .rank {
+  color: var(--gold);
+  text-align: right;
+  padding-right: 1rem;
+}
+
+.leaderboard .lb-name {
+  text-align: left;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 1rem;
+}
+
+.leaderboard .lb-score {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}

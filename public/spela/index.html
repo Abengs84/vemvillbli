@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Spela – Vem vill bli miljonär</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/images/site.webmanifest" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/spela/spela.css" />
+</head>
+<body>
+  <div id="screen-loading" class="screen screen-with-logo">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo" />
+    <div class="panel mobile-panel center">
+      <p class="muted">Ansluter…</p>
+      <div class="pulse"></div>
+    </div>
+  </div>
+
+  <div id="screen-name" class="screen screen-with-logo hidden">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo" />
+    <div class="panel mobile-panel">
+      <p class="subtitle">Ange ditt namn för att gå med</p>
+      <input type="text" id="name-input" class="input" maxlength="30" placeholder="Ditt namn" autocomplete="name" />
+      <button type="button" class="btn btn-primary full" id="join-btn">Gå med</button>
+      <p id="join-error" class="error"></p>
+    </div>
+  </div>
+
+  <div id="screen-wait-lobby" class="screen screen-with-logo hidden">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo" />
+    <div class="panel mobile-panel center">
+      <p class="player-name" id="display-name"></p>
+      <h2>Väntar på att tävlingen ska starta</h2>
+      <p id="others-count-lobby" class="others-count"></p>
+      <p class="muted">Under tävlingen kan telefonen låsas efter att frågan har besvarats – och sedan låsas upp till nästa fråga.</p>
+      <div class="pulse"></div>
+    </div>
+  </div>
+
+  <div id="screen-wait-start" class="screen screen-with-logo hidden">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo" />
+    <div class="panel mobile-panel center">
+      <p class="player-name" id="display-name-2"></p>
+      <h2>Tävlingen är igång!</h2>
+      <p id="others-count-start" class="others-count"></p>
+      <p class="muted">Vänta på nästa fråga…</p>
+    </div>
+  </div>
+
+  <div id="screen-question" class="screen screen-question hidden">
+    <header class="play-header">
+      <span id="play-name"></span>
+      <span id="play-q-meta" class="q-meta"></span>
+    </header>
+    <div class="question-content">
+      <div class="timer-bar-wrap">
+        <div id="play-timer" class="timer-bar"></div>
+      </div>
+      <h2 id="play-question" class="play-question"></h2>
+    </div>
+    <div id="play-options" class="play-options"></div>
+  </div>
+
+  <div id="screen-timeout" class="screen screen-with-logo hidden">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo" />
+    <div class="panel mobile-panel center">
+      <h2 class="timeout-title">Tiden är ute</h2>
+      <p class="muted" id="timeout-wait-msg">Vänta på nästa fråga…</p>
+    </div>
+  </div>
+
+  <div id="screen-answered" class="screen screen-with-logo hidden">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo" />
+    <div class="panel mobile-panel center">
+      <h2>Svar registrerat</h2>
+      <p class="muted" id="answered-wait-msg">Vänta på nästa fråga…</p>
+    </div>
+  </div>
+
+  <div id="screen-results" class="screen screen-with-logo hidden">
+    <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="play-logo play-logo-compact" />
+    <div class="panel mobile-panel">
+      <h2>Slutresultat</h2>
+      <p class="my-rank" id="my-rank"></p>
+      <div id="podium" class="podium"></div>
+      <div id="my-outside-podium" class="my-outside-podium hidden"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/spela/spela-results.js"></script>
+  <script src="/spela/spela.js"></script>
+</body>
+</html>

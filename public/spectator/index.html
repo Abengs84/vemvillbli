@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, height=1080" />
+  <title>Spectator – Vem vill bli miljonär</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/images/site.webmanifest" />
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="/spectator/spectator.css" />
+</head>
+<body>
+  <div id="stage" class="stage">
+    <main id="main-lobby" class="lobby-layout">
+      <header class="lobby-header">
+        <img src="/images/vemvillbli.png" alt="Vem vill bli miljonär?" class="show-logo" />
+      </header>
+      <div class="lobby-center">
+        <p class="big-message" id="lobby-message">Väntar på att tävlingen startar…</p>
+        <p class="sub" id="participant-total">0 deltagare anslutna</p>
+      </div>
+      <footer class="lobby-footer">
+        <div class="qr-block" id="qr-block">
+          <canvas id="qr-canvas"></canvas>
+          <p class="qr-label">Skanna för att delta</p>
+        </div>
+      </footer>
+    </main>
+
+    <main id="main-question" class="main-content hidden">
+      <div class="question-meta">
+        <span id="q-number"></span>
+        <span id="q-points" class="points-badge"></span>
+      </div>
+      <h2 id="q-text" class="question-text"></h2>
+      <div class="timer-bar-wrap spectator-timer">
+        <div id="timer-bar" class="timer-bar"></div>
+      </div>
+      <div class="options-grid" id="options-grid"></div>
+      <div id="time-up-overlay" class="time-up-overlay hidden">Tiden är ute</div>
+    </main>
+
+    <main id="main-results" class="main-content hidden">
+      <h2 class="results-title">Slutresultat</h2>
+      <p class="winner-line" id="winner-line"></p>
+      <p id="tie-break-note-spec" class="tie-break-note-spec hidden"></p>
+      <ol id="leaderboard" class="leaderboard"></ol>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+  <script src="/spectator/spectator.js"></script>
+</body>
+</html>

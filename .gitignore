@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Secrets and local env
+.env
+
+# Runtime / session data (created on server start)
+data/participants-session.json
+data/settings.json
+data/game-state.json
+
+# Large unused asset (app uses vemvillbli.png)
+public/images/vemvillbli.gif
+
+# Editor and tooling
+.vscode/
+.specstory/
+.cursorindexingignore
+.cursor/
+
+# OS and logs
+*.log
+.DS_Store
+Thumbs.db
+
+# 3D source files
+*.blend
+*.blend1
