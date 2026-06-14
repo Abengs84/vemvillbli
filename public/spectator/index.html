@@ -21,7 +21,7 @@
       </div>
       <footer class="lobby-footer">
         <div class="qr-block" id="qr-block">
-          <canvas id="qr-canvas"></canvas>
+          <img id="qr-image" src="/api/qr.png" alt="QR-kod för att delta" width="160" height="160" />
           <p class="qr-label">Skanna för att delta</p>
         </div>
       </footer>
@@ -49,7 +49,6 @@
   </div>
 
   <script src="/socket.io/socket.io.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
   <script src="/spectator/spectator.js"></script>
 </body>
 </html>

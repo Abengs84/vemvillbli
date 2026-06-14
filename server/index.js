@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const crypto = require('crypto');
 const path = require('path');
 const http = require('http');
 const express = require('express');
@@ -7,6 +8,7 @@ const cookieParser = require('cookie-parser');
 const { Server } = require('socket.io');
 const { parse } = require('csv-parse/sync');
 const multer = require('multer');
+const QRCode = require('qrcode');
 
 const { game } = require('./game');
 
@@ -21,16 +23,41 @@ const io = new Server(server, { cors: { origin: '*' } });
 
 const upload = multer({ storage: multer.memoryStorage() });
 
+const adminSessions = new Map();
+const ADMIN_SESSION_MS = 12 * 60 * 60 * 1000;
+
+function createAdminSession() {
+  const token = crypto.randomBytes(32).toString('hex');
+  adminSessions.set(token, Date.now() + ADMIN_SESSION_MS);
+  return token;
+}
+
+function isValidAdminToken(token) {
+  if (!token) return false;
+  const expiresAt = adminSessions.get(token);
+  if (!expiresAt || Date.now() > expiresAt) {
+    adminSessions.delete(token);
+    return false;
+  }
+  return true;
+}
+
+function isAdminAuthorized({ password, token } = {}) {
+  if (IS_DEV && !ADMIN_PASSWORD) return true;
+  if (isValidAdminToken(token)) return true;
+  return String(password || '') === ADMIN_PASSWORD;
+}
+
+function adminAuth(req, res, next) {
+  const token = req.headers['x-admin-token'] || '';
+  const password = req.headers['x-admin-password'] || req.body?.password || '';
+  if (isAdminAuthorized({ password, token })) return next();
+  return res.status(401).json({ error: 'Fel lösenord.' });
+}
+
 app.use(cookieParser());
 app.use(express.json({ limit: '2mb' }));
 app.use(express.static(path.join(__dirname, '..', 'public')));
-
-function adminAuth(req, res, next) {
-  if (IS_DEV && !ADMIN_PASSWORD) return next();
-  const header = req.headers['x-admin-password'] || req.body?.password || '';
-  if (header === ADMIN_PASSWORD) return next();
-  return res.status(401).json({ error: 'Fel lösenord.' });
-}
 
 function getPublicBaseUrl(req) {
   if (PUBLIC_URL) return PUBLIC_URL.replace(/\/$/, '');
@@ -47,8 +74,10 @@ app.get('/api/admin/check', (req, res) => {
 });
 
 app.post('/api/admin/auth', (req, res) => {
-  if (IS_DEV && !ADMIN_PASSWORD) return res.json({ ok: true });
-  if (req.body?.password === ADMIN_PASSWORD) return res.json({ ok: true });
+  if (IS_DEV && !ADMIN_PASSWORD) return res.json({ ok: true, token: createAdminSession() });
+  if (req.body?.password === ADMIN_PASSWORD) {
+    return res.json({ ok: true, token: createAdminSession() });
+  }
   return res.status(401).json({ error: 'Fel lösenord.' });
 });
 
@@ -154,6 +183,18 @@ app.post('/api/admin/reset', adminAuth, (req, res) => {
 
 app.get('/api/play-url', (req, res) => {
   res.json({ url: getPublicBaseUrl(req) });
+});
+
+app.get('/api/qr.png', async (req, res) => {
+  try {
+    const url = getPublicBaseUrl(req);
+    const buffer = await QRCode.toBuffer(url, { width: 320, margin: 1, type: 'png' });
+    res.set('Content-Type', 'image/png');
+    res.set('Cache-Control', 'no-store');
+    res.send(buffer);
+  } catch (e) {
+    res.status(500).json({ error: 'Kunde inte skapa QR-kod.' });
+  }
 });
 
 // ——— Participant API ———
@@ -271,6 +312,10 @@ io.on('connection', (socket) => {
   socket.on('join', (payload) => {
     const role = payload?.role;
     if (role === 'admin') {
+      if (!isAdminAuthorized({ password: payload?.password, token: payload?.token })) {
+        socket.emit('auth-error', { error: 'Fel lösenord.' });
+        return;
+      }
       socket.join('admin');
       socket.emit('state', {
         settings: game.getSettings(),

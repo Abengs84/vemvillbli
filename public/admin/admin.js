@@ -1,6 +1,8 @@
 const $ = (sel) => document.querySelector(sel);
 
-let adminPassword = '';
+const ADMIN_TOKEN_KEY = 'vvb_admin_token';
+
+let adminToken = '';
 let socket = null;
 let state = null;
 let questions = [];
@@ -16,7 +18,7 @@ const PHASE_LABELS = {
 
 async function api(path, options = {}) {
   const headers = { 'Content-Type': 'application/json', ...options.headers };
-  if (adminPassword) headers['X-Admin-Password'] = adminPassword;
+  if (adminToken) headers['X-Admin-Token'] = adminToken;
   const res = await fetch(path, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error || res.statusText);
@@ -40,16 +42,32 @@ function switchTab(tab) {
 
 async function init() {
   const check = await fetch('/api/admin/check').then((r) => r.json());
+  const savedToken = sessionStorage.getItem(ADMIN_TOKEN_KEY);
+  if (savedToken) {
+    adminToken = savedToken;
+    try {
+      await api('/api/admin/state');
+      $('#login-screen').classList.add('hidden');
+      startApp();
+      return;
+    } catch {
+      adminToken = '';
+      sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+    }
+  }
+
   if (check.needsPassword) {
     $('#login-screen').classList.remove('hidden');
     $('#login-btn').onclick = async () => {
       try {
-        await api('/api/admin/auth', {
+        const data = await api('/api/admin/auth', {
           method: 'POST',
           body: JSON.stringify({ password: $('#login-password').value }),
         });
-        adminPassword = $('#login-password').value;
+        adminToken = data.token || '';
+        sessionStorage.setItem(ADMIN_TOKEN_KEY, adminToken);
         $('#login-screen').classList.add('hidden');
+        $('#login-error').textContent = '';
         startApp();
       } catch (e) {
         $('#login-error').textContent = e.message;
@@ -60,12 +78,32 @@ async function init() {
   }
 }
 
+function stopApp() {
+  if (!socket) return;
+  socket.removeAllListeners();
+  socket.io.reconnection(false);
+  socket.disconnect();
+  socket = null;
+}
+
+function showLoginAgain(message) {
+  stopApp();
+  adminToken = '';
+  sessionStorage.removeItem(ADMIN_TOKEN_KEY);
+  $('#app').classList.add('hidden');
+  $('#login-screen').classList.remove('hidden');
+  $('#login-error').textContent = message || 'Sessionen avslutades. Logga in igen.';
+}
+
 function startApp() {
+  stopApp();
   $('#app').classList.remove('hidden');
   socket = io();
   socket.on('connect', () => {
-    socket.emit('join', { role: 'admin' });
-    refreshAdminState().catch(() => {});
+    socket.emit('join', { role: 'admin', token: adminToken });
+  });
+  socket.on('auth-error', (data) => {
+    showLoginAgain(data?.error || 'Sessionen avslutades. Logga in igen.');
   });
   socket.on('state', applyState);
   socket.on('results', (data) => {
@@ -341,7 +379,7 @@ async function importCsv(e) {
   const fd = new FormData();
   fd.append('file', file);
   const headers = {};
-  if (adminPassword) headers['X-Admin-Password'] = adminPassword;
+  if (adminToken) headers['X-Admin-Token'] = adminToken;
   const res = await fetch('/api/admin/questions/import-csv', { method: 'POST', headers, body: fd });
   const data = await res.json();
   if (!res.ok) return alert(data.error || 'Import misslyckades');

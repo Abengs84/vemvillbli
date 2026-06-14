@@ -1,0 +1,31 @@
+# Exempel för Unraid Docker Compose Manager.
+# Kopiera till: /boot/config/plugins/compose.manager/projects/Millionaire/docker-compose.yml
+# Skapa .env bredvid compose-filen (se .env.example).
+
+services:
+  app:
+    build:
+      context: /mnt/user/appdata/millionaire
+      dockerfile: Dockerfile
+    image: millionaire-app:latest
+    container_name: millionaire-app
+    env_file:
+      - .env
+    environment:
+      TZ: Europe/Stockholm
+      NODE_ENV: production
+      PORT: 3016
+      PUBLIC_URL: https://miljonar.example.com
+    volumes:
+      - /mnt/user/appdata/millionaire/data:/app/data
+    networks:
+      - proxy
+    restart: unless-stopped
+    labels:
+      net.unraid.docker.managed: composeman
+      net.unraid.docker.webui: https://miljonar.example.com/
+      net.unraid.docker.icon: ''
+
+networks:
+  proxy:
+    external: true

@@ -3,6 +3,7 @@ node_modules/
 
 # Secrets and local env
 .env
+docker-compose.yml
 
 # Runtime / session data (created on server start)
 data/participants-session.json

@@ -1,20 +1,11 @@
 const $ = (sel) => document.querySelector(sel);
 
 let socket;
-let playUrl = '';
 
 function scaleStage() {
   const stage = $('#stage');
   const scale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
   stage.style.transform = `scale(${scale})`;
-}
-
-async function loadQr() {
-  const { url } = await fetch('/api/play-url').then((r) => r.json());
-  playUrl = url;
-  if (typeof QRCode !== 'undefined') {
-    QRCode.toCanvas($('#qr-canvas'), url, { width: 160, margin: 1 });
-  }
 }
 
 function show(id) {
@@ -147,4 +138,3 @@ function escapeHtml(s) {
 
 window.addEventListener('resize', scaleStage);
 scaleStage();
-loadQr();
